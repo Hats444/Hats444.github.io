@@ -240,6 +240,21 @@
       "buttonIcon": "github"
     },
     {
+      "id": "ultravil",
+      "avatarClass": "gh",
+      "image": "/assets/images/card-gh.jpg",
+      "imageAlt": "Ultravil",
+      "name": "ULTRAVIL",
+      "tag": "#TOOLS",
+      "status": "REPOSITÓRIO PÚBLICO",
+      "statusPrivate": false,
+      "desc": "Agente de IA no terminal para Termux e Android, com memória local, pesquisa web e operações GitHub com confirmação.",
+      "buttonType": "link",
+      "buttonLabel": "VER CÓDIGO",
+      "buttonUrl": "https://github.com/Hats444/ultravil",
+      "buttonIcon": "github"
+    },
+    {
       "id": "suporte",
       "avatarClass": "wa",
       "image": "/assets/images/card-wa.jpg",
