@@ -25,8 +25,9 @@ admin.html              dashboard (senha)
 js/                     config, main, analytics
 css/                    estilos
 database/               schema SQL
-supabase/functions/     track-enter, presence, admin
-.env.example            secrets de edge (nunca no Pages)
+data/site-content.json  conteúdo das seções e cards de projetos
+supabase/functions/     track-enter, presence, admin-auth e admin-data
+.env.example            nomes das variáveis de ambiente das funções
 ```
 
 ## Setup
@@ -40,6 +41,8 @@ cp js/config.example.js js/config.js
 2. Rodar `database/schema.sql`  
 3. Secrets das Edge Functions (`SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_PASSWORD_HASH`, `ADMIN_TOKEN_SECRET`)  
 4. Deploy functions + Pages  
+
+Para editar os projetos, atualize os cards de `data/site-content.json`. O site carrega esse arquivo em tempo de execução; mantenha também o HTML de fallback em `index.html` coerente com o conteúdo principal.
 
 ## Segurança
 
