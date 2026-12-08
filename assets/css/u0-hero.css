@@ -144,7 +144,8 @@ html.eye-loaded .u0-cover-echo { transition-delay: 0.69s; }
 @media (max-width: 819px) and (max-aspect-ratio: 1/1) {
   .u0-hero { --u0-u: calc(100vw / 390); min-height: 560px; }
   .u0-logo { left: 16px; top: 18px; width: 28px; height: 28px; }
-  .u0-nav { right: 16px; top: 22px; gap: 22px; font-size: 15px; }
+  .u0-nav { right: 16px; top: 22px; gap: 16px; font-size: 14px; }
+  .u0-nav a:nth-child(1), .u0-nav a:nth-child(6), .u0-nav a:nth-child(7) { display: none; }
   .u0-cover { --w: min(60vw, 46svh); width: var(--w); box-shadow: 0 10px 30px rgba(0, 0, 0, .55); }
   .u0-cover-volt { left: 4vw; top: var(--u0-covers-top, 300px); transform: translateY(var(--u0-drop)) rotate(-6deg); }
   .u0-cover-scan { left: auto; right: 4vw; top: calc(var(--u0-covers-top, 300px) + 0.42 * var(--w)); transform: translateY(var(--u0-drop)) rotate(4deg); }

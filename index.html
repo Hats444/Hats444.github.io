@@ -696,18 +696,36 @@ document.addEventListener('eyeloader:done', function () {
     var gapW = availForInk * 0.02;
     var inkW = availForInk - gapW * gaps;
     var scale = inkW / totalNat;
-    var x = startX;
-    spans.forEach(function (sp, i) {
-      var targetW = widths[i] * scale;
-      var sx = targetW / widths[i];
-      sp.style.left = x + 'px';
-      sp.style.transform = 'scaleX(' + sx + ')';
-      x += targetW + gapW;
-    });
-    /* covers-top pro leque mobile */
     if (fan) {
-      var coversTop = capTopPx + 0.82 * capU;
+      /* mobile: fluxo inline, fonte uniforme reduzida ate caber */
+      h1.style.textAlign = 'center';
+      spans.forEach(function (sp) {
+        sp.style.position = 'static';
+        sp.style.display = 'inline-block';
+        sp.style.transform = 'none';
+        sp.style.left = 'auto';
+      });
+      var avail = endX - startX;
+      h1.style.fontSize = fontSize + 'px';
+      var totalW = h1.offsetWidth;
+      if (totalW > 0) {
+        var realW = 0;
+        spans.forEach(function (sp) { realW += sp.offsetWidth; });
+        if (realW > avail) h1.style.fontSize = (fontSize * avail / realW) + 'px';
+      }
+      var coversTop = capTopPx + 0.82 * parseFloat(h1.style.fontSize) * mm.capRatio;
       hero.style.setProperty('--u0-covers-top', coversTop + 'px');
+    } else {
+      h1.style.textAlign = '';
+      var x = startX;
+      spans.forEach(function (sp, i) {
+        sp.style.position = 'absolute';
+        var targetW = widths[i] * scale;
+        var sx = targetW / widths[i];
+        sp.style.left = x + 'px';
+        sp.style.transform = 'scaleX(' + sx + ')';
+        x += targetW + gapW;
+      });
     }
   }
   function go() {
