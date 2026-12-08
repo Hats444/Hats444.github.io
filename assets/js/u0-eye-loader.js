@@ -71,10 +71,12 @@
 
   var vw = 0, vh = 0, dpr = 1;
   var cols = 0, rows = 0;
-  var CW = 8, CH = 12; /* celula em px css */
+  var CW = 8, CH = 12; /* celula em px css — maior no celular (pixel fisico miudo vira ruido) */
   function resize() {
     dpr = Math.min(2, window.devicePixelRatio || 1);
     vw = window.innerWidth; vh = window.innerHeight;
+    CW = vw < 820 ? 13 : 8;
+    CH = vw < 820 ? 19 : 12;
     [canvas, frame, rem].forEach(function (c) {
       c.width = Math.round(vw * dpr);
       c.height = Math.round(vh * dpr);
@@ -95,7 +97,7 @@
     atlas.width = NC * CW * dpr;
     atlas.height = 32 * CH * dpr;
     var a = atlas.getContext('2d');
-    a.font = '600 ' + 11 * dpr + 'px ui-monospace, Menlo, Consolas, monospace';
+    a.font = '600 ' + Math.round(11 * (CW / 8)) * dpr + 'px ui-monospace, Menlo, Consolas, monospace';
     a.textAlign = 'center';
     a.textBaseline = 'middle';
     for (var band = 0; band < 2; band++) {
@@ -639,6 +641,7 @@
   function onResize() {
     if (dissolving) return;
     resize();
+    buildAtlas();
     buildCells();
     buildSparkles();
   }
