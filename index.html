@@ -22,9 +22,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/u0-hero.css?v=2">
+  <link rel="stylesheet" href="/assets/css/u0-hero.css?v=3">
   <script>window.EyeLoaderConfig = { speed: 1, once: false, bg: "#050506", accent: "#f2804a", cream: "#f3ead8" };</script>
-  <script src="/assets/js/u0-eye-loader.js?v=2"></script>
+  <script src="/assets/js/u0-eye-loader.js?v=3"></script>
   <link rel="stylesheet" href="/assets/css/style.css?v=59">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23050506' width='100' height='100'/><circle cx='50' cy='50' r='28' fill='none' stroke='%23c4c8ce' stroke-width='2'/><circle cx='50' cy='50' r='6' fill='%238b1e2d'/></svg>">
 </head>
@@ -697,7 +697,7 @@ document.addEventListener('eyeloader:done', function () {
     var inkW = availForInk - gapW * gaps;
     var scale = inkW / totalNat;
     if (fan) {
-      /* mobile: fluxo inline, fonte uniforme reduzida ate caber */
+      /* mobile: fluxo inline + scaleX do bloco inteiro ate caber */
       h1.style.textAlign = 'center';
       spans.forEach(function (sp) {
         sp.style.position = 'static';
@@ -707,15 +707,21 @@ document.addEventListener('eyeloader:done', function () {
       });
       var avail = endX - startX;
       h1.style.fontSize = fontSize + 'px';
-      var totalW = h1.offsetWidth;
-      if (totalW > 0) {
-        var realW = 0;
-        spans.forEach(function (sp) { realW += sp.offsetWidth; });
-        if (realW > avail) h1.style.fontSize = (fontSize * avail / realW) + 'px';
+      h1.style.transform = 'none';
+      h1.style.transformOrigin = '0 0';
+      var realW = 0;
+      spans.forEach(function (sp) { realW += sp.offsetWidth; });
+      if (realW > 0) {
+        var sx2 = Math.min(1, avail / realW);
+        h1.style.transform = 'scaleX(' + sx2 + ')';
+        h1.style.textAlign = 'left';
+        h1.style.left = (startX + (avail - realW * sx2) / 2) + 'px';
+        h1.style.width = realW + 'px';
       }
       var coversTop = capTopPx + 0.82 * parseFloat(h1.style.fontSize) * mm.capRatio;
       hero.style.setProperty('--u0-covers-top', coversTop + 'px');
     } else {
+      h1.style.transform = '';
       h1.style.textAlign = '';
       var x = startX;
       spans.forEach(function (sp, i) {
