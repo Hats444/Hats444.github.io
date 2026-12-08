@@ -164,7 +164,7 @@
     for (var i = 0; i < cols * rows; i++) {
       var row = Math.floor(i / cols);
       appear[i] = Math.random() * 0.33 + (row / rows) * 0.12;
-      dust[i] = Math.random() < 0.42 ? 0.02 + Math.random() * 0.07 : 0;
+      dust[i] = Math.random() < (vw < 820 ? 0.22 : 0.42) ? 0.02 + Math.random() * 0.07 : 0;
     }
   }
   buildCells();
@@ -189,7 +189,9 @@
 
   /* ---------- modelo do olho ---------- */
   function eyeUnit(zoom) {
-    return Math.min(vw * 0.37, vh * 0.6) * zoom;
+    /* celular estreito: o olho precisa preencher a largura senao vira ruido miudo */
+    var frac = vw < 820 ? 0.62 : 0.37;
+    return Math.min(vw * frac, vh * 0.6) * zoom;
   }
   /* retorna {band(0 laranja,1 creme), pos(0-1), bright(0-1)} para o ponto em eye-units */
   function eyePixel(ex, ey, st) {
