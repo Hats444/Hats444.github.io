@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
@@ -21,6 +21,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/u0-hero.css?v=1">
+  <script>window.EyeLoaderConfig = { speed: 1, once: false, bg: "#050506", accent: "#f2804a", cream: "#f3ead8" };</script>
+  <script src="/assets/js/u0-eye-loader.js?v=1"></script>
   <link rel="stylesheet" href="/assets/css/style.css?v=59">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23050506' width='100' height='100'/><circle cx='50' cy='50' r='28' fill='none' stroke='%23c4c8ce' stroke-width='2'/><circle cx='50' cy='50' r='6' fill='%238b1e2d'/></svg>">
 </head>
@@ -34,6 +38,27 @@
   } catch (e) { /* ignore */ }
 </script>
   <a class="skip-link" href="#top">Ir ao conteúdo</a>
+  <main class="u0-hero" id="u0-hero" aria-label="VANTHORK">
+    <a class="u0-logo" href="#top" aria-label="VANTHORK início">
+      <svg viewBox="0 0 46 46" aria-hidden="true"><path d="M23 0C24.6 13.8 32.2 21.4 46 23C32.2 24.6 24.6 32.2 23 46C21.4 32.2 13.8 24.6 0 23C13.8 21.4 21.4 13.8 23 0Z" fill="currentColor"/></svg>
+    </a>
+    <nav class="u0-nav" aria-label="Principal">
+      <a href="#top" aria-current="page">Home</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#foco">Sistemas</a>
+      <a href="#planos">Planos</a>
+      <a href="https://t.me/contrito_bot" target="_blank" rel="noopener noreferrer">Bot</a>
+      <a href="https://github.com/Hats444" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="/admin.html">Painel</a>
+    </nav>
+    <h1 class="u0-word" aria-label="VANTHORK"><span aria-hidden="true">V</span><span aria-hidden="true">A</span><span aria-hidden="true">N</span><span aria-hidden="true">T</span><span aria-hidden="true">H</span><span aria-hidden="true">O</span><span aria-hidden="true">R</span><span aria-hidden="true">K</span></h1>
+    <div class="u0-covers" aria-hidden="false">
+      <div class="u0-cover u0-cover-volt" role="img" aria-label="Capa de revista VOLT: mulher com jaqueta utilitária prateada"></div>
+      <div class="u0-cover u0-cover-echo" role="img" aria-label="Capa de revista ECHO: homem iluminado por luz laranja"></div>
+      <div class="u0-cover u0-cover-scan" role="img" aria-label="Capa de revista SCAN: cabeça de robô cromada em fundo laranja"></div>
+    </div>
+  </main>
+
   <canvas id="matrix" aria-hidden="true"></canvas>
   <div class="vignette" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
@@ -605,5 +630,95 @@
   <script src="/js/main.js?v=48"></script>
   <script src="/js/adaptationWheel.js?v=44"></script>
   <script src="/js/scrollFx.js?v=44"></script>
+
+<script>
+/* sequencia nova (spec): loader -> hero -> site. o gate antigo vira "ja entrado"
+   quando o olho termina, como acontece com visitante recorrente. */
+document.addEventListener('eyeloader:done', function () {
+  if (!document.documentElement.classList.contains('gate-open')) return;
+  var btn = document.getElementById('btn-enter');
+  if (btn) btn.click();
+}, { once: true });
+</script>
+<script>
+(function () {
+  'use strict';
+  var hero = document.getElementById('u0-hero');
+  if (!hero) return;
+  var h1 = hero.querySelector('.u0-word');
+  var spans = h1.querySelectorAll('span');
+  var FAN = window.matchMedia('(max-width: 819px) and (max-aspect-ratio: 1/1)');
+  function measure() {
+    var c = document.createElement('canvas').getContext('2d');
+    c.font = '100px U0Anton';
+    var capH = c.measureText('H').actualBoundingBoxAscent || 72;
+    var capRatio = capH / 100;
+    var m = c.measureText('VANTHORK');
+    var asc = (m.fontBoundingBoxAscent || 100) / 100;
+    var desc = (m.fontBoundingBoxDescent || 20) / 100;
+    return { capRatio: capRatio, asc: asc, desc: desc };
+  }
+  function fit() {
+    var vw = window.innerWidth;
+    var fan = FAN.matches;
+    var mm = measure();
+    var startX, endX, capU, capTopPx, u;
+    if (fan) {
+      startX = 16; endX = vw - 16;
+      capU = (vw - 32) * 364 / 1360;
+      capTopPx = 70;
+    } else {
+      u = vw / 1440;
+      startX = 45 * u; endX = 1403 * u;
+      capU = 364 * u;
+      capTopPx = 79 * u;
+    }
+    var fontSize = capU / mm.capRatio;
+    h1.style.fontSize = fontSize + 'px';
+    /* baseline: half-leading + asc (line-height 1) */
+    var halfLeading = (fontSize - (mm.asc + mm.desc) * fontSize) / 2;
+    var baseline = halfLeading + mm.asc * fontSize;
+    var capTopInBox = baseline - mm.capRatio * fontSize;
+    h1.style.top = (capTopPx - capTopInBox) + 'px';
+    /* distribui as letras proporcionalmente a largura natural */
+    var widths = [];
+    var totalNat = 0;
+    spans.forEach(function (sp) {
+      sp.style.transform = 'none';
+      sp.style.left = '0px';
+      var w = sp.offsetWidth;
+      widths.push(w);
+      totalNat += w;
+    });
+    var gaps = spans.length - 1;
+    var availForInk = (endX - startX);
+    /* gap proporcional: ~2% do total por gap */
+    var gapW = availForInk * 0.02;
+    var inkW = availForInk - gapW * gaps;
+    var scale = inkW / totalNat;
+    var x = startX;
+    spans.forEach(function (sp, i) {
+      var targetW = widths[i] * scale;
+      var sx = targetW / widths[i];
+      sp.style.left = x + 'px';
+      sp.style.transform = 'scaleX(' + sx + ')';
+      x += targetW + gapW;
+    });
+    /* covers-top pro leque mobile */
+    if (fan) {
+      var coversTop = capTopPx + 0.82 * capU;
+      hero.style.setProperty('--u0-covers-top', coversTop + 'px');
+    }
+  }
+  function go() {
+    if (document.fonts && document.fonts.load) {
+      document.fonts.load('100px U0Anton').then(function () { fit(); }).catch(function () { fit(); });
+    }
+    fit();
+  }
+  window.addEventListener('resize', fit);
+  go();
+})();
+</script>
 </body>
 </html>
