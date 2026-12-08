@@ -164,7 +164,7 @@
     for (var i = 0; i < cols * rows; i++) {
       var row = Math.floor(i / cols);
       appear[i] = Math.random() * 0.33 + (row / rows) * 0.12;
-      dust[i] = Math.random() < 0.55 ? 0.03 + Math.random() * 0.10 : 0;
+      dust[i] = Math.random() < 0.42 ? 0.02 + Math.random() * 0.07 : 0;
     }
   }
   buildCells();
@@ -274,7 +274,7 @@
           return { band: 1, pos: 1, bright: 1 };
         }
         var pos = clamp(0.58 + 0.2 * (1 - r) + 0.08 * rings, 0, 1);
-        var br = clamp((0.74 + 0.22 * rings + 0.12 * fibres + collarette) * limbal * nearPupil * lightI * (1 - topShadow), 0, 1);
+        var br = clamp((0.86 + 0.22 * rings + 0.12 * fibres + collarette) * limbal * nearPupil * lightI * (1 - topShadow), 0, 1);
         /* blend com estrela durante morph */
         if (m > 0) br *= (1 - m * 0.7);
         return { band: 0, pos: pos, bright: br * (m > 0 ? (1 - m) * 0.6 + 0.4 : 1) };
@@ -301,7 +301,7 @@
         if (bd < 0.025) return { band: 1, pos: 0.9, bright: 0.85 * fade };
         if (bd < 0.055) return { band: 1, pos: 0.25, bright: 0.2 * fade };
       }
-      var dome = 1 - 0.32 * q * q;
+      var dome = 1 - 0.5 * q * q;
       var lightH = 1 - 0.12 * ey;
       var seam = Math.abs(ax - 0.74) < 0.012 ? 0.45 : 1;
       var outline = q > 0.92 ? 0.55 : 1;

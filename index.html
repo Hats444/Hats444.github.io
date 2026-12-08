@@ -679,7 +679,7 @@ document.addEventListener('eyeloader:done', function () {
     var halfLeading = (fontSize - (mm.asc + mm.desc) * fontSize) / 2;
     var baseline = halfLeading + mm.asc * fontSize;
     var capTopInBox = baseline - mm.capRatio * fontSize;
-    h1.style.top = (capTopPx - capTopInBox) + 'px';
+    h1.style.top = (capTopPx - capTopInBox + capU * 0.06) + 'px';
     /* distribui as letras proporcionalmente a largura natural */
     var widths = [];
     var totalNat = 0;
