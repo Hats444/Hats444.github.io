@@ -166,7 +166,7 @@
     for (var i = 0; i < cols * rows; i++) {
       var row = Math.floor(i / cols);
       appear[i] = Math.random() * 0.33 + (row / rows) * 0.12;
-      dust[i] = Math.random() < (vw < 820 ? 0.22 : 0.42) ? 0.02 + Math.random() * 0.07 : 0;
+      dust[i] = Math.random() < (vw < 820 ? 0.15 : 0.42) ? 0.02 + Math.random() * 0.06 : 0;
     }
   }
   buildCells();
@@ -234,7 +234,7 @@
       var posP = 0.56 + (lip > 0 ? 0.15 : 0);
       var dark = 1 - 0.3 * Math.pow(ax / 0.64, 4);
       var brP = clamp((groove + lip) * dark * fade, 0, 1);
-      return { band: 0, pos: clamp(posP, 0, 1), bright: brP * 0.9 };
+      return { band: 0, pos: clamp(posP + (vw < 820 ? 0.12 : 0), 0, 1), bright: brP * 0.9 };
     }
 
     /* morph: estrela de 4 pontas */
@@ -309,7 +309,7 @@
       var lightH = 1 - 0.12 * ey;
       var seam = Math.abs(ax - 0.74) < 0.012 ? 0.45 : 1;
       var outline = q > 0.92 ? 0.55 : 1;
-      var brH = clamp(0.95 * dome * lightH * seam * outline, 0, 1) * fade;
+      var brH = clamp(0.95 * dome * lightH * seam * outline, 0, 1) * fade * (vw < 820 ? 0.55 : 1);
       var posH = clamp(0.6 + 0.2 * dome, 0, 1);
       return { band: 1, pos: posH, bright: brH };
     }
